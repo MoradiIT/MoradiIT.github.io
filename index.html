@@ -4,9 +4,360 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Moradi IT Redirect to Personal Website</title>
+
+    <title>Ali Moradi | IT & Network Administrator</title>
+
+    <meta name="description" content="Ali Moradi - IT Specialist, Network Administrator and Technology Professional. Visit my professional portfolio.">
+
+    <meta name="theme-color" content="#080e1c">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #080e1c;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+
+        #network {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%,
+                rgba(0, 153, 255, 0.13), transparent 40%),
+                radial-gradient(circle at 80% 80%,
+                rgba(0, 255, 200, 0.08), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Main container */
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 720px;
+            padding: 55px 35px;
+            text-align: center;
+            background: rgba(15, 25, 45, 0.78);
+            border: 1px solid rgba(100, 180, 255, 0.18);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Branding */
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 25px;
+            border: 1px solid rgba(0, 200, 255, 0.5);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 700;
+            color: #00c8ff;
+            background: rgba(0, 150, 255, 0.08);
+            box-shadow: 0 0 30px rgba(0, 180, 255, 0.12);
+        }
+
+        .eyebrow {
+            color: #00c8ff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 46px);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            color: #00c8ff;
+        }
+
+        .role {
+            color: #aabbd2;
+            font-size: 15px;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            width: 55px;
+            height: 3px;
+            background: #00c8ff;
+            margin: 0 auto 28px;
+            border-radius: 10px;
+        }
+
+        .message {
+            color: #c4d0e0;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        /* Destination */
+
+        .destination {
+            display: inline-block;
+            color: #00c8ff;
+            font-size: 19px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .destination:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px #00c8ff;
+        }
+
+        /* Button */
+
+        .button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(110deg, #008cff, #00c8d8);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 160, 255, 0.2);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 160, 255, 0.35);
+        }
+
+        /* Redirect status */
+
+        .redirect {
+            color: #8193aa;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        #countdown {
+            color: #00c8ff;
+            font-weight: 700;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 42px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #718198;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 22px;
+            }
+
+            .role {
+                font-size: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>To See my Portfolio Website, please go to: amoradi.ir</h1>
+
+    <canvas id="network"></canvas>
+    <div class="background"></div>
+
+    <main class="container">
+
+        <div class="logo">AM</div>
+
+        <div class="eyebrow">IT Infrastructure & Technology</div>
+
+        <h1>Ali <span>Moradi</span></h1>
+
+        <p class="role">
+            IT Specialist &nbsp;|&nbsp;
+            Network Administrator
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            Welcome to my professional online presence.<br>
+            My portfolio, professional background, and projects
+            are available on my personal website.
+        </p>
+
+        <a class="destination" href="https://amoradi.ir">
+            amoradi.ir &rarr;
+        </a>
+
+        <br>
+
+        <a class="button" href="https://amoradi.ir">
+            VISIT MY PORTFOLIO &nbsp; &#8594;
+        </a>
+
+        <p class="redirect">
+            Redirecting automatically in
+            <span id="countdown">8</span> seconds...
+        </p>
+
+        <footer>
+            &copy; <span id="year"></span> ALI MORADI
+            &nbsp; | &nbsp; ALL RIGHTS RESERVED
+        </footer>
+
+    </main>
+
+    <script>
+        // Automatic redirection
+
+        let seconds = 8;
+        const countdown = document.getElementById("countdown");
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        const timer = setInterval(() => {
+            seconds--;
+            countdown.textContent = seconds;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.replace("https://amoradi.ir");
+            }
+        }, 1000);
+
+        // Animated network background
+
+        const canvas = document.getElementById("network");
+        const ctx = canvas.getContext("2d");
+
+        let particles = [];
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+
+            const count = Math.min(
+                90,
+                Math.floor(width * height / 14000)
+            );
+
+            particles = Array.from({length: count}, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            }));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((p, i) => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = "#00bfff";
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+
+                    const dx = p.x - q.x;
+                    const dy = p.y - q.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+
+                        ctx.strokeStyle =
+                            `rgba(0, 180, 255, ${0.18 * (1 - distance / 140)})`;
+
+                        ctx.lineWidth = 0.7;
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        resize();
+        animate();
+
+        window.addEventListener("resize", resize);
+    </script>
+
 </body>
 </html>
